@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#0E1113">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0E1113"/>
+    <text x="600" y="420" font-family="Schibsted Grotesk, sans-serif" font-size="200" font-weight="800" letter-spacing="-8" text-anchor="middle" fill="#fff">H-<tspan fill="#8AB42C">TRIM</tspan></text>
+    <text x="600" y="500" font-family="Manrope, sans-serif" font-size="34" font-weight="700" letter-spacing="14" text-anchor="middle" fill="#8AB42C">TRENING · ERNÆRING · HELSE</text>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:#0E1113;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+img{max-width:100%;}
+::selection{background:#8AB42C;color:#0E1113;}
+@keyframes htBob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+@keyframes htGlow{0%,100%{box-shadow:0 0 0 rgba(138,180,44,0);}50%{box-shadow:0 0 34px rgba(138,180,44,0.28);}}
+.ht-burger{display:none;}
+@media(max-width:980px){
+  .ht-navlinks{display:none!important;}
+  .ht-actions-desktop{display:none!important;}
+  .ht-burger{display:inline-flex!important;}
+}
+@media(max-width:860px){
+  .ht-split{grid-template-columns:1fr!important;}
+  .ht-contact-grid{grid-template-columns:1fr!important;}
+}
+@media(max-width:760px){
+  .ht-section{padding-top:76px!important;padding-bottom:76px!important;}
+  .ht-container{padding-left:22px!important;padding-right:22px!important;}
+  .ht-hero-actions{flex-direction:column!important;align-items:stretch!important;}
+  .ht-hero-actions>a{justify-content:center!important;}
+  .ht-gallery{column-count:2!important;}
+}
+@media(max-width:520px){
+  .ht-gallery{column-count:1!important;}
+  .ht-herostats{gap:22px 28px!important;}
+  .ht-herostats>div[style*="width:1px"]{display:none!important;}
+}
+</style>
+<script>
+(function(){
+  function init(){
+    if(window.__htInit) return; window.__htInit=true;
+    var d=document;
+    var header=d.querySelector('[data-header]');
+    function onScroll(){ if(!header)return; if(window.scrollY>40){header.style.background='rgba(11,14,15,0.82)';header.style.backdropFilter='blur(16px)';header.style.webkitBackdropFilter='blur(16px)';header.style.borderBottomColor='rgba(255,255,255,0.07)';header.style.boxShadow='0 10px 40px rgba(0,0,0,0.45)';header.style.paddingTop='18px';header.style.paddingBottom='18px';}else{header.style.background='transparent';header.style.backdropFilter='none';header.style.webkitBackdropFilter='none';header.style.borderBottomColor='rgba(255,255,255,0)';header.style.boxShadow='none';header.style.paddingTop='30px';header.style.paddingBottom='30px';} }
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    var reveal=function(el){el.style.opacity='1';el.style.transform='none';};
+    var targets=d.querySelectorAll('[data-reveal]');
+    if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -8% 0px'}); targets.forEach(function(el){io.observe(el);}); } else { targets.forEach(reveal); }
+    setTimeout(function(){targets.forEach(reveal);},2000);
+    d.querySelectorAll('[data-lift]').forEach(function(card){ var bs=card.style.boxShadow||'none'; var bb=card.style.borderColor||'rgba(255,255,255,0.06)'; card.addEventListener('mouseenter',function(){card.style.transform='translateY(-8px)';card.style.boxShadow='0 26px 64px rgba(0,0,0,0.5)';card.style.borderColor='rgba(138,180,44,0.4)';}); card.addEventListener('mouseleave',function(){card.style.transform='none';card.style.boxShadow=bs;card.style.borderColor=bb;}); });
+    d.querySelectorAll('[data-zoom]').forEach(function(card){ var img=card.querySelector('img'); if(!img)return; card.addEventListener('mouseenter',function(){img.style.transform='scale(1.07)';}); card.addEventListener('mouseleave',function(){img.style.transform='scale(1)';}); });
+    var items=d.querySelectorAll('[data-faq]');
+    function closeIt(it){ it.setAttribute('data-open','0'); var ia=it.querySelector('[data-faq-a]'); var ii=it.querySelector('[data-faq-icon]'); if(ia){ia.style.maxHeight='0px';ia.style.opacity='0';} if(ii)ii.style.transform='rotate(0deg)'; it.style.borderColor='rgba(255,255,255,0.07)'; }
+    items.forEach(function(item){ var q=item.querySelector('[data-faq-q]'); var a=item.querySelector('[data-faq-a]'); var icon=item.querySelector('[data-faq-icon]'); if(!q)return; q.addEventListener('click',function(){ var open=item.getAttribute('data-open')==='1'; items.forEach(function(o){if(o!==item)closeIt(o);}); if(open){closeIt(item);}else{item.setAttribute('data-open','1'); a.style.maxHeight=a.scrollHeight+'px'; a.style.opacity='1'; if(icon)icon.style.transform='rotate(135deg)'; item.style.borderColor='rgba(138,180,44,0.35)';} }); });
+    var menu=d.querySelector('[data-mobile-menu]');
+    function openMenu(){ if(menu){menu.setAttribute('data-open','1');menu.style.transform='translateX(0)';document.body.style.overflow='hidden';} }
+    function closeMenu(){ if(menu){menu.setAttribute('data-open','0');menu.style.transform='translateX(100%)';document.body.style.overflow='';} }
+    var burger=d.querySelector('[data-burger]'); if(burger)burger.addEventListener('click',openMenu);
+    var bc=d.querySelector('[data-burger-close]'); if(bc)bc.addEventListener('click',closeMenu);
+    if(menu)menu.querySelectorAll('a').forEach(function(l){l.addEventListener('click',closeMenu);});
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',init); } else { init(); }
+  window.addEventListener('load',init);
+})();
+</script>
+</helmet>
+
+<div ref="{{ setRoot }}" style="background:#0E1113;color:#fff;font-family:'Manrope',sans-serif;overflow-x:hidden;width:100%;position:relative;">
+
+  <!-- ============ HEADER ============ -->
+  <header data-header style="position:fixed;top:0;left:0;right:0;z-index:120;padding:30px 0;border-bottom:1px solid rgba(255,255,255,0);background:transparent;transition:background .4s ease,box-shadow .4s ease,padding .4s ease,border-color .4s ease;backdrop-filter:none;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 56px;display:flex;align-items:center;justify-content:space-between;gap:32px;">
+      <a href="#hjem" style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;text-decoration:none;"><img src="assets/logo-htrim-official.png" alt="H-TRIM" style="height:68px;width:auto;display:block;"><span style="font-size:10px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:rgba(138,180,44,0.92);text-indent:.34em;">Trening · Ernæring · Helse</span></a>
+      <nav class="ht-navlinks" style="display:flex;align-items:center;gap:40px;">
+        <a href="#hjem" style="color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.01em;transition:color .25s;" style-hover="color:#8AB42C;">Hjem</a>
+        <a href="#medlemskap" style="color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:color .25s;" style-hover="color:#8AB42C;">Medlemskap</a>
+        <a href="#fasiliteter" style="color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:color .25s;" style-hover="color:#8AB42C;">Fasiliteter</a>
+        <a href="#wellness" style="color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:color .25s;" style-hover="color:#8AB42C;">Wellness</a>
+        <a href="#hvorfor" style="color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:color .25s;" style-hover="color:#8AB42C;">Om oss</a>
+        <a href="#kontakt" style="color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:color .25s;" style-hover="color:#8AB42C;">Kontakt</a>
+      </nav>
+      <div class="ht-actions-desktop" style="display:flex;align-items:center;flex:none;">
+        <a href="#medlemskap" style="display:inline-flex;align-items:center;gap:9px;background:#8AB42C;color:#0E1113;font-size:14.5px;font-weight:700;padding:13px 26px;border-radius:999px;text-decoration:none;transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease,background .25s ease;" style-hover="transform:translateY(-2px);box-shadow:0 12px 30px rgba(138,180,44,.4);background:#9bc63a;">Bli medlem</a>
+      </div>
+      <button data-burger class="ht-burger" aria-label="Meny" style="display:none;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.05);cursor:pointer;flex-direction:column;gap:5px;">
+        <span style="display:block;width:20px;height:2px;background:#fff;border-radius:2px;"></span>
+        <span style="display:block;width:20px;height:2px;background:#fff;border-radius:2px;"></span>
+        <span style="display:block;width:20px;height:2px;background:#fff;border-radius:2px;"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- mobile menu -->
+  <div data-mobile-menu data-open="0" style="position:fixed;top:0;right:0;bottom:0;width:min(82vw,340px);z-index:130;background:#181C1F;border-left:1px solid rgba(255,255,255,0.08);transform:translateX(100%);transition:transform .45s cubic-bezier(.22,.61,.36,1);padding:26px;display:flex;flex-direction:column;box-shadow:-30px 0 70px rgba(0,0,0,.5);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:38px;">
+      <img src="assets/logo-htrim-official.png" alt="H-TRIM" style="height:46px;width:auto;">
+      <button data-burger-close aria-label="Lukk" style="width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:transparent;color:#fff;font-size:22px;cursor:pointer;line-height:1;">×</button>
+    </div>
+    <a href="#hjem" style="color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.07);">Hjem</a>
+    <a href="#medlemskap" style="color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.07);">Medlemskap</a>
+    <a href="#fasiliteter" style="color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.07);">Fasiliteter</a>
+    <a href="#wellness" style="color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.07);">Wellness</a>
+    <a href="#hvorfor" style="color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.07);">Om oss</a>
+    <a href="#kontakt" style="color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:15px 0;border-bottom:1px solid rgba(255,255,255,0.07);">Kontakt</a>
+    <a href="#medlemskap" style="margin-top:28px;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#8AB42C;color:#0E1113;font-size:16px;font-weight:700;padding:16px 26px;border-radius:999px;text-decoration:none;">Bli medlem</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section id="hjem" style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;scroll-margin-top:90px;">
+    <img src="assets/hero-building.png" alt="H-TRIM Fitness &amp; Helsesenter på Sandstad" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;">
+    <!-- base darkening + bottom fade -->
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,19,0.42) 0%,rgba(14,17,19,0.10) 30%,rgba(14,17,19,0.28) 62%,rgba(14,17,19,0.94) 100%);"></div>
+    <!-- soft dark gradient anchored on the left behind the copy -->
+    <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,11,12,0.86) 0%,rgba(10,13,14,0.66) 32%,rgba(12,15,16,0.22) 56%,rgba(14,17,19,0) 76%);"></div>
+    <!-- gentle vignette for depth -->
+    <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 18% 50%,rgba(0,0,0,0) 40%,rgba(0,0,0,0.28) 100%);pointer-events:none;"></div>
+    <div class="ht-container" style="position:relative;z-index:3;max-width:1240px;margin:0 auto;padding:128px 56px 0;width:100%;">
+      <div style="max-width:712px;">
+        <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);display:inline-flex;align-items:center;gap:10px;padding:9px 17px 9px 13px;border-radius:999px;background:rgba(138,180,44,0.10);border:1px solid rgba(138,180,44,0.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:30px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#8AB42C;box-shadow:0 0 12px #8AB42C;"></span>
+          <span style="font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#CDD2D6;">Sandstad · Hitra</span>
+        </div>
+        <h1 data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,.61,.36,1) .08s,transform .9s cubic-bezier(.22,.61,.36,1) .08s;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,66px);line-height:1.03;letter-spacing:-0.035em;margin:0;color:#fff;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,0.45);">Fitness &amp; Helsesenter<br><span style="color:#8AB42C;">på Sandstad</span></h1>
+        <p data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,.61,.36,1) .16s,transform .9s cubic-bezier(.22,.61,.36,1) .16s;font-size:clamp(17px,1.9vw,20px);line-height:1.65;color:#D7DBDE;margin:28px 0 0;max-width:540px;font-weight:400;">Et moderne treningssenter med fokus på trening, ernæring og helse — for alle nivåer, hver dag i året.</p>
+        <div data-reveal class="ht-hero-actions" style="opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,.61,.36,1) .24s,transform .9s cubic-bezier(.22,.61,.36,1) .24s;display:flex;gap:16px;margin-top:42px;flex-wrap:wrap;">
+          <a href="#medlemskap" class="ht-cta-primary" style="position:relative;display:inline-flex;align-items:center;gap:11px;background:linear-gradient(180deg,#9bc63a 0%,#8AB42C 100%);color:#0E1113;font-size:16px;font-weight:700;padding:19px 36px;border-radius:999px;text-decoration:none;white-space:nowrap;overflow:hidden;box-shadow:0 10px 30px rgba(138,180,44,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease;" style-hover="transform:translateY(-3px);box-shadow:0 20px 48px rgba(138,180,44,.5),inset 0 1px 0 rgba(255,255,255,.45);">Bli medlem
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1113" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#kontakt" style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:16px;font-weight:600;padding:19px 34px;border-radius:999px;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,0.22);transition:background .25s ease,border-color .25s ease,transform .25s ease;" style-hover="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.42);transform:translateY(-3px);">Book omvisning</a>
+        </div>
+        <div data-reveal class="ht-herostats" style="opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.22,.61,.36,1) .32s,transform .9s cubic-bezier(.22,.61,.36,1) .32s;display:flex;align-items:stretch;gap:30px;margin-top:54px;flex-wrap:wrap;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:34px;line-height:1;color:#fff;letter-spacing:-0.03em;">1&thinsp;200<span style="color:#8AB42C;">+</span></span>
+            <span style="font-size:13px;font-weight:600;letter-spacing:.04em;color:#A9AEB2;">Medlemmer</span>
+          </div>
+          <div style="width:1px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.18) 50%,rgba(255,255,255,0) 100%);"></div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:34px;line-height:1;color:#fff;letter-spacing:-0.03em;">100<span style="color:#8AB42C;">%</span></span>
+            <span style="font-size:13px;font-weight:600;letter-spacing:.04em;color:#A9AEB2;">Moderne utstyr</span>
+          </div>
+          <div style="width:1px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.18) 50%,rgba(255,255,255,0) 100%);"></div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:34px;line-height:1;color:#fff;letter-spacing:-0.03em;">Gratis</span>
+            <span style="font-size:13px;font-weight:600;letter-spacing:.04em;color:#A9AEB2;">Parkering</span>
+          </div>
+          <div style="width:1px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.18) 50%,rgba(255,255,255,0) 100%);"></div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:34px;line-height:1;color:#fff;letter-spacing:-0.03em;">365</span>
+            <span style="font-size:13px;font-weight:600;letter-spacing:.04em;color:#A9AEB2;">Dager åpent</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#hvorfor" aria-label="Scroll ned" style="position:absolute;left:50%;transform:translateX(-50%);bottom:30px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;">
+      <span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9AA0A4;font-weight:600;">Scroll</span>
+      <span style="display:inline-flex;animation:htBob 1.8s ease-in-out infinite;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ============ WHY H-TRIM ============ -->
+  <section id="hvorfor" class="ht-section" style="padding:128px 0;position:relative;scroll-margin-top:80px;">
+    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at center,rgba(138,180,44,0.08) 0%,rgba(138,180,44,0) 65%);pointer-events:none;"></div>
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;position:relative;">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);max-width:680px;margin-bottom:64px;">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Hvorfor H-TRIM</div>
+        <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-0.025em;margin:0;color:#fff;">Et helsesenter bygget rundt deg</h2>
+        <p style="font-size:18px;line-height:1.65;color:#BFC4C8;margin:22px 0 0;">Vi kombinerer trening, ernæring og velvære i ett moderne, skandinavisk miljø — slik at du føler deg hjemme fra første økt.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:24px;">
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:38px 32px;cursor:default;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;">
+            <div style="width:56px;height:56px;border-radius:16px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+            </div>
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:30px;color:rgba(255,255,255,0.1);">01</span>
+          </div>
+          <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:21px;font-weight:700;margin:0 0 10px;color:#fff;letter-spacing:-0.01em;">Moderne treningsutstyr</h3>
+          <p style="font-size:15px;line-height:1.6;color:#BFC4C8;margin:0;">Markedsledende maskiner og frivekter i lyse, romslige lokaler.</p>
+        </div>
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .08s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:38px 32px;cursor:default;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;">
+            <div style="width:56px;height:56px;border-radius:16px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:30px;color:rgba(255,255,255,0.1);">02</span>
+          </div>
+          <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:21px;font-weight:700;margin:0 0 10px;color:#fff;letter-spacing:-0.01em;">Personlig oppfølging</h3>
+          <p style="font-size:15px;line-height:1.6;color:#BFC4C8;margin:0;">Dedikerte instruktører som hjelper deg å nå målene dine trygt.</p>
+        </div>
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .16s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:38px 32px;cursor:default;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;">
+            <div style="width:56px;height:56px;border-radius:16px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>
+            </div>
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:30px;color:rgba(255,255,255,0.1);">03</span>
+          </div>
+          <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:21px;font-weight:700;margin:0 0 10px;color:#fff;letter-spacing:-0.01em;">Ernæring og livsstil</h3>
+          <p style="font-size:15px;line-height:1.6;color:#BFC4C8;margin:0;">Kostholdsråd og vaner som gir varige resultater — uten strenge dietter.</p>
+        </div>
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .24s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:38px 32px;cursor:default;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;">
+            <div style="width:56px;height:56px;border-radius:16px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg>
+            </div>
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:30px;color:rgba(255,255,255,0.1);">04</span>
+          </div>
+          <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:21px;font-weight:700;margin:0 0 10px;color:#fff;letter-spacing:-0.01em;">For alle nivåer</h3>
+          <p style="font-size:15px;line-height:1.6;color:#BFC4C8;margin:0;">Fra nybegynner til erfaren — og hele familien er velkommen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRAINING AREAS ============ -->
+  <section id="fasiliteter" class="ht-section" style="padding:0 0 128px;scroll-margin-top:80px;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:54px;">
+        <div style="max-width:620px;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Treningsområder</div>
+          <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-0.025em;margin:0;color:#fff;">Plass til alt du vil trene</h2>
+        </div>
+        <p style="font-size:17px;line-height:1.6;color:#BFC4C8;margin:0;max-width:340px;">Egne soner for styrke, kondisjon, funksjonell trening og mobilitet.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;">
+        <a href="#medlemskap" data-reveal data-lift data-zoom style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;position:relative;display:block;height:440px;border-radius:22px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,0.06);background:#181C1F;">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Styrketrening" onerror="this.style.opacity=0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1);">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,19,0.05) 35%,rgba(14,17,19,0.92) 100%);"></div>
+          <div style="position:absolute;left:28px;right:28px;bottom:28px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8AB42C;margin-bottom:8px;">01</div>
+            <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:26px;font-weight:700;margin:0 0 6px;color:#fff;letter-spacing:-0.01em;">Styrketrening</h3>
+            <p style="font-size:14.5px;color:#C9CDD0;margin:0;line-height:1.5;">Frivekter, maskiner og eget styrkeområde.</p>
+          </div>
+        </a>
+        <a href="#medlemskap" data-reveal data-lift data-zoom style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .08s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;position:relative;display:block;height:440px;border-radius:22px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,0.06);background:#181C1F;">
+          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=900&q=80" alt="Kondisjon" onerror="this.style.opacity=0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1);">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,19,0.05) 35%,rgba(14,17,19,0.92) 100%);"></div>
+          <div style="position:absolute;left:28px;right:28px;bottom:28px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8AB42C;margin-bottom:8px;">02</div>
+            <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:26px;font-weight:700;margin:0 0 6px;color:#fff;letter-spacing:-0.01em;">Kondisjon</h3>
+            <p style="font-size:14.5px;color:#C9CDD0;margin:0;line-height:1.5;">Løpebånd, sykler og romaskiner med utsikt.</p>
+          </div>
+        </a>
+        <a href="#medlemskap" data-reveal data-lift data-zoom style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .16s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;position:relative;display:block;height:440px;border-radius:22px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,0.06);background:#181C1F;">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="Funksjonell trening" onerror="this.style.opacity=0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1);">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,19,0.05) 35%,rgba(14,17,19,0.92) 100%);"></div>
+          <div style="position:absolute;left:28px;right:28px;bottom:28px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8AB42C;margin-bottom:8px;">03</div>
+            <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:26px;font-weight:700;margin:0 0 6px;color:#fff;letter-spacing:-0.01em;">Funksjonell trening</h3>
+            <p style="font-size:14.5px;color:#C9CDD0;margin:0;line-height:1.5;">Åpen sone for kettlebells, slynger og mer.</p>
+          </div>
+        </a>
+        <a href="#medlemskap" data-reveal data-lift data-zoom style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .24s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;position:relative;display:block;height:440px;border-radius:22px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,0.06);background:#181C1F;">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80" alt="Mobilitet" onerror="this.style.opacity=0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1);">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,19,0.05) 35%,rgba(14,17,19,0.92) 100%);"></div>
+          <div style="position:absolute;left:28px;right:28px;bottom:28px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8AB42C;margin-bottom:8px;">04</div>
+            <h3 style="font-family:'Schibsted Grotesk',sans-serif;font-size:26px;font-weight:700;margin:0 0 6px;color:#fff;letter-spacing:-0.01em;">Mobilitet</h3>
+            <p style="font-size:14.5px;color:#C9CDD0;margin:0;line-height:1.5;">Stretching, yoga og restitusjon i rolig sone.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEMBERSHIP ============ -->
+  <section id="medlemskap" class="ht-section" style="padding:118px 0;background:#0B0E0F;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);scroll-margin-top:70px;position:relative;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);text-align:center;max-width:640px;margin:0 auto 60px;">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Medlemskap</div>
+        <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-0.025em;margin:0;color:#fff;">Velg planen som passer deg</h2>
+        <p style="font-size:18px;line-height:1.65;color:#BFC4C8;margin:22px 0 0;">Ingen skjulte gebyrer. Døgnåpent for alle medlemmer.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:stretch;max-width:1080px;margin:0 auto;">
+        <!-- BASIS -->
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.07);border-radius:22px;padding:40px 34px;display:flex;flex-direction:column;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#BFC4C8;margin-bottom:18px;">Basis</div>
+          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:52px;color:#fff;letter-spacing:-0.03em;">449</span><span style="font-size:17px;color:#BFC4C8;font-weight:600;">kr/mnd</span></div>
+          <p style="font-size:14.5px;color:#9AA0A4;margin:0 0 28px;">For deg som trener på egen hånd.</p>
+          <div style="height:1px;background:rgba(255,255,255,0.07);margin-bottom:26px;"></div>
+          <div style="display:flex;flex-direction:column;gap:15px;margin-bottom:34px;flex:1;">
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">Adgang til styrke &amp; kondisjon</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">Døgnåpent med nøkkelbrikke</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">Garderobe &amp; dusj</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">H-TRIM app</span></div>
+          </div>
+          <a href="#kontakt" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:rgba(138,180,44,0.12);color:#8AB42C;font-size:15px;font-weight:700;padding:15px 24px;border-radius:999px;text-decoration:none;border:1px solid rgba(138,180,44,0.3);transition:background .25s ease,color .25s ease;" style-hover="background:#8AB42C;color:#0E1113;">Bli medlem</a>
+        </div>
+        <!-- PREMIUM -->
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .08s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:linear-gradient(180deg,rgba(138,180,44,0.08) 0%,#181C1F 30%);border:2px solid #8AB42C;border-radius:22px;padding:40px 34px;display:flex;flex-direction:column;position:relative;box-shadow:0 24px 70px rgba(138,180,44,0.12);">
+          <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#8AB42C;color:#0E1113;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap;">Mest populær</div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8AB42C;margin-bottom:18px;">Premium</div>
+          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:52px;color:#fff;letter-spacing:-0.03em;">649</span><span style="font-size:17px;color:#BFC4C8;font-weight:600;">kr/mnd</span></div>
+          <p style="font-size:14.5px;color:#9AA0A4;margin:0 0 28px;">Alt du trenger for full fremgang.</p>
+          <div style="height:1px;background:rgba(255,255,255,0.09);margin-bottom:26px;"></div>
+          <div style="display:flex;flex-direction:column;gap:15px;margin-bottom:34px;flex:1;">
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#E6E9EB;font-weight:600;">Alt i Basis</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#E6E9EB;">Alle gruppetimer</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#E6E9EB;">Ernæringsveiledning</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#E6E9EB;">Kroppsanalyse hver måned</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#E6E9EB;">Fri bruk av wellness-sone</span></div>
+          </div>
+          <a href="#kontakt" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#8AB42C;color:#0E1113;font-size:15px;font-weight:700;padding:16px 24px;border-radius:999px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;" style-hover="transform:translateY(-2px);box-shadow:0 14px 36px rgba(138,180,44,.45);background:#9bc63a;">Bli medlem</a>
+        </div>
+        <!-- FAMILIE -->
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .16s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.07);border-radius:22px;padding:40px 34px;display:flex;flex-direction:column;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#BFC4C8;margin-bottom:18px;">Familie</div>
+          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:52px;color:#fff;letter-spacing:-0.03em;">1099</span><span style="font-size:17px;color:#BFC4C8;font-weight:600;">kr/mnd</span></div>
+          <p style="font-size:14.5px;color:#9AA0A4;margin:0 0 28px;">For hele familien — to voksne + barn.</p>
+          <div style="height:1px;background:rgba(255,255,255,0.07);margin-bottom:26px;"></div>
+          <div style="display:flex;flex-direction:column;gap:15px;margin-bottom:34px;flex:1;">
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">2 voksne + barn under 18</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">Alt i Premium</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">Egne familietimer</span></div>
+            <div style="display:flex;align-items:flex-start;gap:12px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 6 9 17l-5-5"/></svg><span style="font-size:15px;color:#D7DBDE;">Barnepass i helgene</span></div>
+          </div>
+          <a href="#kontakt" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:rgba(138,180,44,0.12);color:#8AB42C;font-size:15px;font-weight:700;padding:15px 24px;border-radius:999px;text-decoration:none;border:1px solid rgba(138,180,44,0.3);transition:background .25s ease,color .25s ease;" style-hover="background:#8AB42C;color:#0E1113;">Bli medlem</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WELLNESS ============ -->
+  <section id="wellness" class="ht-section" style="padding:128px 0;scroll-margin-top:80px;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;">
+      <div class="ht-split" data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;">
+        <div data-zoom style="position:relative;border-radius:24px;overflow:hidden;height:560px;border:1px solid rgba(255,255,255,0.06);background:#181C1F;">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1100&q=80" alt="Wellness" onerror="this.style.opacity=0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,.61,.36,1);">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,17,19,0.35) 0%,rgba(14,17,19,0) 50%);"></div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Wellness &amp; helse</div>
+          <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spacing:-0.025em;margin:0 0 22px;color:#fff;">Mer enn trening — et helere deg</h2>
+          <p style="font-size:18px;line-height:1.65;color:#BFC4C8;margin:0 0 40px;">Vi ser på helheten. Med kroppsanalyse, kosthold og restitusjon hjelper vi deg å føle deg sterkere, lettere og mer energisk — hver eneste dag.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+              <div style="width:48px;height:48px;flex:none;border-radius:14px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+              <div><div style="font-size:17px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Kroppsanalyse</div><div style="font-size:14.5px;color:#BFC4C8;">Mål fremgang i muskel, fett og balanse.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+              <div style="width:48px;height:48px;flex:none;border-radius:14px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg></div>
+              <div><div style="font-size:17px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Ernæringsveiledning</div><div style="font-size:14.5px;color:#BFC4C8;">Personlig plan tilpasset din hverdag.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+              <div style="width:48px;height:48px;flex:none;border-radius:14px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg></div>
+              <div><div style="font-size:17px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Sunn livsstil</div><div style="font-size:14.5px;color:#BFC4C8;">Vaner som varer — uten strenge dietter.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;padding:18px 0;">
+              <div style="width:48px;height:48px;flex:none;border-radius:14px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div><div style="font-size:17px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Restitusjon</div><div style="font-size:14.5px;color:#BFC4C8;">Egen sone for hvile og bedre søvn.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="galleri" class="ht-section" style="padding:0 0 128px;scroll-margin-top:80px;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);max-width:620px;margin-bottom:48px;">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Galleri</div>
+        <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-0.025em;margin:0;color:#fff;">Et glimt av hverdagen</h2>
+      </div>
+      <div class="ht-gallery" data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);column-count:3;column-gap:18px;">
+        <div data-zoom style="break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;background:#181C1F;border:1px solid rgba(255,255,255,0.06);"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80" alt="Trening" onerror="this.style.opacity=0" style="display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.61,.36,1);"></div>
+        <div data-zoom style="break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;background:#181C1F;border:1px solid rgba(255,255,255,0.06);"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="Trening" onerror="this.style.opacity=0" style="display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.61,.36,1);"></div>
+        <div data-zoom style="break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;background:#181C1F;border:1px solid rgba(255,255,255,0.06);"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Senter" onerror="this.style.opacity=0" style="display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.61,.36,1);"></div>
+        <div data-zoom style="break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;background:#181C1F;border:1px solid rgba(255,255,255,0.06);"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Yoga" onerror="this.style.opacity=0" style="display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.61,.36,1);"></div>
+        <div data-zoom style="break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;background:#181C1F;border:1px solid rgba(255,255,255,0.06);"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80" alt="Trening" onerror="this.style.opacity=0" style="display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.61,.36,1);"></div>
+        <div data-zoom style="break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;background:#181C1F;border:1px solid rgba(255,255,255,0.06);"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="Ernæring" onerror="this.style.opacity=0" style="display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.61,.36,1);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="ht-section" style="padding:118px 0;background:#0B0E0F;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);scroll-margin-top:80px;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);text-align:center;max-width:640px;margin:0 auto 58px;">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Medlemmer</div>
+        <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-0.025em;margin:0;color:#fff;">Hva folk på Hitra sier</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.06);border-radius:22px;padding:38px 34px;position:relative;">
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:80px;line-height:.6;color:rgba(138,180,44,0.25);height:38px;">&ldquo;</div>
+          <div style="display:flex;gap:3px;margin-bottom:18px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg></div>
+          <p style="font-size:17px;line-height:1.6;color:#E6E9EB;margin:0 0 26px;">Endelig et senter som føles moderne og rolig på samme tid. Oppfølgingen gjorde at jeg faktisk holdt ut — og nå gleder jeg meg til hver økt.</p>
+          <div style="display:flex;align-items:center;gap:13px;"><img src="assets/av-marit.png" alt="" onerror="this.style.opacity=0" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(138,180,44,0.4);"><div><div style="font-size:15.5px;font-weight:700;color:#fff;">Marit Sundli</div><div style="font-size:13.5px;color:#9AA0A4;">Medlem siden 2023</div></div></div>
+        </div>
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .08s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.06);border-radius:22px;padding:38px 34px;position:relative;">
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:80px;line-height:.6;color:rgba(138,180,44,0.25);height:38px;">&ldquo;</div>
+          <div style="display:flex;gap:3px;margin-bottom:18px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg></div>
+          <p style="font-size:17px;line-height:1.6;color:#E6E9EB;margin:0 0 26px;">Som nybegynner var jeg nervøs, men her følte jeg meg velkommen fra dag én. Utstyret er topp og det er aldri stappfullt.</p>
+          <div style="display:flex;align-items:center;gap:13px;"><img src="assets/av-anders.png" alt="" onerror="this.style.opacity=0" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(138,180,44,0.4);"><div><div style="font-size:15.5px;font-weight:700;color:#fff;">Anders Brevik</div><div style="font-size:13.5px;color:#9AA0A4;">Medlem siden 2024</div></div></div>
+        </div>
+        <div data-reveal data-lift style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1) .16s,transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;background:#181C1F;border:1px solid rgba(255,255,255,0.06);border-radius:22px;padding:38px 34px;position:relative;">
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:80px;line-height:.6;color:rgba(138,180,44,0.25);height:38px;">&ldquo;</div>
+          <div style="display:flex;gap:3px;margin-bottom:18px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#8AB42C"><path d="M12 17.3l-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg></div>
+          <p style="font-size:17px;line-height:1.6;color:#E6E9EB;margin:0 0 26px;">Vi trener som familie nå. Barna elsker familietimene, og kroppsanalysen holder meg motivert måned etter måned.</p>
+          <div style="display:flex;align-items:center;gap:13px;"><img src="assets/av-ingrid.png" alt="" onerror="this.style.opacity=0" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(138,180,44,0.4);"><div><div style="font-size:15.5px;font-weight:700;color:#fff;">Ingrid Halten</div><div style="font-size:13.5px;color:#9AA0A4;">Familiemedlem</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="ht-section" style="padding:128px 0;scroll-margin-top:80px;">
+    <div class="ht-container" style="max-width:840px;margin:0 auto;padding:0 48px;">
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);text-align:center;margin-bottom:54px;">
+        <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Spørsmål &amp; svar</div>
+        <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-0.025em;margin:0;color:#fff;">Ofte stilte spørsmål</h2>
+      </div>
+      <div data-reveal style="opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;gap:14px;">
+        <div data-faq data-open="0" style="background:#181C1F;border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden;">
+          <div data-faq-q style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;cursor:pointer;">
+            <span style="font-size:17.5px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Hva er åpningstidene?</span>
+            <span data-faq-icon style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(138,180,44,0.14);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,.61,.36,1);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </div>
+          <div data-faq-a style="max-height:0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,.61,.36,1),opacity .4s ease;"><p style="font-size:15.5px;line-height:1.65;color:#BFC4C8;margin:0;padding:0 28px 26px;">Senteret er døgnåpent hele året for medlemmer med nøkkelbrikke. Bemannet resepsjon er åpen man–fre 08:00–20:00 og lør–søn 10:00–16:00.</p></div>
+        </div>
+        <div data-faq data-open="0" style="background:#181C1F;border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden;">
+          <div data-faq-q style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;cursor:pointer;">
+            <span style="font-size:17.5px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Er det bindingstid?</span>
+            <span data-faq-icon style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(138,180,44,0.14);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,.61,.36,1);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </div>
+          <div data-faq-a style="max-height:0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,.61,.36,1),opacity .4s ease;"><p style="font-size:15.5px;line-height:1.65;color:#BFC4C8;margin:0;padding:0 28px 26px;">Nei. Alle våre medlemskap er løpende per måned med én måneds oppsigelse. Du kan også fryse medlemskapet ved sykdom eller reise.</p></div>
+        </div>
+        <div data-faq data-open="0" style="background:#181C1F;border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden;">
+          <div data-faq-q style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;cursor:pointer;">
+            <span style="font-size:17.5px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Tilbyr dere personlig trener?</span>
+            <span data-faq-icon style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(138,180,44,0.14);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,.61,.36,1);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </div>
+          <div data-faq-a style="max-height:0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,.61,.36,1),opacity .4s ease;"><p style="font-size:15.5px;line-height:1.65;color:#BFC4C8;margin:0;padding:0 28px 26px;">Ja. Vi har sertifiserte personlige trenere og kostholdsveiledere. Premium-medlemmer får en gratis oppstartstime, og PT-timer kan kjøpes enkeltvis eller i klippekort.</p></div>
+        </div>
+        <div data-faq data-open="0" style="background:#181C1F;border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden;">
+          <div data-faq-q style="display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;cursor:pointer;">
+            <span style="font-size:17.5px;font-weight:700;color:#fff;font-family:'Schibsted Grotesk',sans-serif;">Har dere tilbud for familier?</span>
+            <span data-faq-icon style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(138,180,44,0.14);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,.61,.36,1);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </div>
+          <div data-faq-a style="max-height:0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,.61,.36,1),opacity .4s ease;"><p style="font-size:15.5px;line-height:1.65;color:#BFC4C8;margin:0;padding:0 28px 26px;">Absolutt. Familie-medlemskapet dekker to voksne og barn under 18, med egne familietimer og barnepass i helgene. Hele familien er velkommen.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="kontakt" class="ht-section" style="padding:0 0 128px;scroll-margin-top:80px;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;">
+      <div class="ht-contact-grid" data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);background:#181C1F;">
+        <div style="padding:56px 50px;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8AB42C;margin-bottom:20px;">Kontakt &amp; besøk</div>
+          <h2 style="font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-0.025em;margin:0 0 16px;color:#fff;">Kom innom på Sandstad</h2>
+          <p style="font-size:16.5px;line-height:1.6;color:#BFC4C8;margin:0 0 38px;">Ta turen for en uforpliktende omvisning — vi viser deg gjerne rundt.</p>
+          <div style="display:flex;flex-direction:column;gap:22px;margin-bottom:38px;">
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:44px;height:44px;flex:none;border-radius:12px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AA0A4;margin-bottom:3px;">Adresse</div><div style="font-size:16px;color:#E6E9EB;font-weight:500;">Sandstadvegen 12, 7240 Hitra</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:44px;height:44px;flex:none;border-radius:12px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+              <div><div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AA0A4;margin-bottom:3px;">Telefon</div><div style="font-size:16px;color:#E6E9EB;font-weight:500;">+47 72 44 00 12</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:44px;height:44px;flex:none;border-radius:12px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+              <div><div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AA0A4;margin-bottom:3px;">E-post</div><div style="font-size:16px;color:#E6E9EB;font-weight:500;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ed9d829e99ad85c0999f8480c38382">[email&#160;protected]</a></div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="width:44px;height:44px;flex:none;border-radius:12px;background:rgba(138,180,44,0.12);display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8AB42C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div><div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AA0A4;margin-bottom:3px;">Åpningstider</div><div style="font-size:16px;color:#E6E9EB;font-weight:500;">Døgnåpent for medlemmer<br><span style="color:#9AA0A4;font-size:14.5px;">Resepsjon man–fre 08–20</span></div></div>
+            </div>
+          </div>
+          <a href="tel:+4772440012" style="display:inline-flex;align-items:center;gap:10px;background:#8AB42C;color:#0E1113;font-size:16px;font-weight:700;padding:17px 32px;border-radius:999px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;" style-hover="transform:translateY(-3px);box-shadow:0 16px 40px rgba(138,180,44,.45);background:#9bc63a;">Kontakt oss
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E1113" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div style="position:relative;min-height:480px;background:#0B0E0F;">
+          <iframe title="Kart H-TRIM Sandstad" src="https://www.google.com/maps?q=Sandstad,+Hitra,+Norway&output=embed" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(0.4) contrast(1.05) brightness(0.9);"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#0B0E0F;border-top:1px solid rgba(255,255,255,0.06);padding:72px 0 36px;">
+    <div class="ht-container" style="max-width:1240px;margin:0 auto;padding:0 48px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:48px;margin-bottom:54px;">
+        <div style="max-width:300px;">
+          <img src="assets/logo-htrim-official.png" alt="H-TRIM" style="height:50px;width:auto;margin-bottom:22px;">
+          <p style="font-size:14.5px;line-height:1.6;color:#9AA0A4;margin:0;">Fitness &amp; Helsesenter på Sandstad. Trening, ernæring og helse — for alle.</p>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:20px;">Senter</div>
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <a href="#fasiliteter" style="font-size:15px;color:#BFC4C8;text-decoration:none;transition:color .25s;" style-hover="color:#8AB42C;">Fasiliteter</a>
+            <a href="#medlemskap" style="font-size:15px;color:#BFC4C8;text-decoration:none;transition:color .25s;" style-hover="color:#8AB42C;">Medlemskap</a>
+            <a href="#wellness" style="font-size:15px;color:#BFC4C8;text-decoration:none;transition:color .25s;" style-hover="color:#8AB42C;">Wellness</a>
+            <a href="#galleri" style="font-size:15px;color:#BFC4C8;text-decoration:none;transition:color .25s;" style-hover="color:#8AB42C;">Galleri</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:20px;">Kontakt</div>
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <span style="font-size:15px;color:#BFC4C8;">Sandstadvegen 12, 7240 Hitra</span>
+            <span style="font-size:15px;color:#BFC4C8;">+47 72 44 00 12</span>
+            <span style="font-size:15px;color:#BFC4C8;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0878677b7c4860257c7a6165266667">[email&#160;protected]</a></span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:20px;">Følg oss</div>
+          <div style="display:flex;gap:12px;">
+            <a href="#" aria-label="Instagram" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s ease,border-color .25s ease;" style-hover="background:rgba(138,180,44,0.15);border-color:#8AB42C;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BFC4C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="#" aria-label="Facebook" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s ease,border-color .25s ease;" style-hover="background:rgba(138,180,44,0.15);border-color:#8AB42C;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BFC4C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" aria-label="YouTube" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s ease,border-color .25s ease;" style-hover="background:rgba(138,180,44,0.15);border-color:#8AB42C;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BFC4C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div style="height:1px;background:rgba(255,255,255,0.07);margin-bottom:28px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+        <span style="font-size:13.5px;color:#787E82;">© 2026 H-TRIM Fitness &amp; Helsesenter. Alle rettigheter forbeholdt.</span>
+        <div style="display:flex;gap:24px;">
+          <a href="#" style="font-size:13.5px;color:#787E82;text-decoration:none;transition:color .25s;" style-hover="color:#BFC4C8;">Personvern</a>
+          <a href="#" style="font-size:13.5px;color:#787E82;text-decoration:none;transition:color .25s;" style-hover="color:#BFC4C8;">Vilkår</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return { setRoot: (el) => { if (el) this.root = el; } };
+  }
+
+  componentDidMount() {
+    const root = this.root || document;
+
+    // ---- Header solid-on-scroll ----
+    const header = root.querySelector('[data-header]');
+    const onScroll = () => {
+      if (!header) return;
+      if (window.scrollY > 40) {
+        header.style.background = 'rgba(11,14,15,0.82)';
+        header.style.backdropFilter = 'blur(16px)';
+        header.style.webkitBackdropFilter = 'blur(16px)';
+        header.style.borderBottomColor = 'rgba(255,255,255,0.07)';
+        header.style.boxShadow = '0 10px 40px rgba(0,0,0,0.45)';
+        header.style.paddingTop = '18px';
+        header.style.paddingBottom = '18px';
+      } else {
+        header.style.background = 'transparent';
+        header.style.backdropFilter = 'none';
+        header.style.webkitBackdropFilter = 'none';
+        header.style.borderBottomColor = 'rgba(255,255,255,0)';
+        header.style.boxShadow = 'none';
+        header.style.paddingTop = '30px';
+        header.style.paddingBottom = '30px';
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    this._onScroll = onScroll;
+    onScroll();
+
+    // ---- Scroll reveals ----
+    const reveal = (el) => { el.style.opacity = '1'; el.style.transform = 'none'; };
+    const targets = root.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      targets.forEach((el) => io.observe(el));
+    } else {
+      targets.forEach(reveal);
+    }
+    // safety: never leave content hidden
+    this._safety = setTimeout(() => targets.forEach(reveal), 1600);
+
+    // ---- Card lift ----
+    root.querySelectorAll('[data-lift]').forEach((card) => {
+      const baseShadow = card.style.boxShadow || 'none';
+      const baseBorder = card.style.borderColor || 'rgba(255,255,255,0.06)';
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-8px)';
+        card.style.boxShadow = '0 26px 64px rgba(0,0,0,0.5)';
+        card.style.borderColor = 'rgba(138,180,44,0.4)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'none';
+        card.style.boxShadow = baseShadow;
+        card.style.borderColor = baseBorder;
+      });
+    });
+
+    // ---- Image zoom on hover ----
+    root.querySelectorAll('[data-zoom]').forEach((card) => {
+      const img = card.querySelector('img');
+      if (!img) return;
+      card.addEventListener('mouseenter', () => { img.style.transform = 'scale(1.07)'; });
+      card.addEventListener('mouseleave', () => { img.style.transform = 'scale(1)'; });
+    });
+
+    // ---- FAQ accordion ----
+    const items = root.querySelectorAll('[data-faq]');
+    items.forEach((item) => {
+      const q = item.querySelector('[data-faq-q]');
+      const a = item.querySelector('[data-faq-a]');
+      const icon = item.querySelector('[data-faq-icon]');
+      const close = (it) => {
+        it.setAttribute('data-open', '0');
+        const ia = it.querySelector('[data-faq-a]');
+        const ii = it.querySelector('[data-faq-icon]');
+        ia.style.maxHeight = '0px'; ia.style.opacity = '0';
+        if (ii) ii.style.transform = 'rotate(0deg)';
+        it.style.borderColor = 'rgba(255,255,255,0.07)';
+      };
+      q.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === '1';
+        items.forEach((other) => { if (other !== item) close(other); });
+        if (isOpen) {
+          close(item);
+        } else {
+          item.setAttribute('data-open', '1');
+          a.style.maxHeight = a.scrollHeight + 'px';
+          a.style.opacity = '1';
+          if (icon) icon.style.transform = 'rotate(135deg)';
+          item.style.borderColor = 'rgba(138,180,44,0.35)';
+        }
+      });
+    });
+
+    // ---- Mobile menu ----
+    const menu = root.querySelector('[data-mobile-menu]');
+    const openMenu = () => { if (menu) { menu.setAttribute('data-open', '1'); menu.style.transform = 'translateX(0)'; document.body.style.overflow = 'hidden'; } };
+    const closeMenu = () => { if (menu) { menu.setAttribute('data-open', '0'); menu.style.transform = 'translateX(100%)'; document.body.style.overflow = ''; } };
+    const burger = root.querySelector('[data-burger]');
+    if (burger) burger.addEventListener('click', openMenu);
+    const burgerClose = root.querySelector('[data-burger-close]');
+    if (burgerClose) burgerClose.addEventListener('click', closeMenu);
+    if (menu) menu.querySelectorAll('a').forEach((l) => l.addEventListener('click', closeMenu));
+    this._closeMenu = closeMenu;
+  }
+
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._safety) clearTimeout(this._safety);
+    if (this._closeMenu) this._closeMenu();
+  }
+}
+</script>
+</body>
+</html>

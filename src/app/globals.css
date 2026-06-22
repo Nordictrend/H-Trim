@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green: #8AB42C;
+  --color-green-light: #9bc63a;
+  --color-bg: #0E1113;
+  --color-surface: #181C1F;
+  --color-surface-2: #0B0E0F;
+}
+
+@keyframes htBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+img { max-width: 100%; }
+
+body {
+  margin: 0;
+  background: #0E1113;
+  color: #fff;
+  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: #8AB42C; color: #0E1113; }
+
+/* ── Typography ── */
+.ht-heading { font-family: var(--font-schibsted), 'Schibsted Grotesk', sans-serif; }
+.ht-label   { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8AB42C; margin-bottom: 14px; }
+
+/* ── Scroll indicator ── */
+.ht-bob { display: inline-flex; animation: htBob 1.8s ease-in-out infinite; }
+
+/* ── Section wrapper ── */
+.ht-section { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+
+/* ── Gallery masonry ── */
+.ht-gallery { column-count: 3; column-gap: 18px; }
+.ht-gallery-item { margin-bottom: 18px; break-inside: avoid; border-radius: 14px; overflow: hidden; display: block; }
+.ht-gallery-item img { width: 100%; height: auto; display: block; object-fit: cover; }
+@media (max-width: 760px) { .ht-gallery { column-count: 2; } }
+@media (max-width: 520px) { .ht-gallery { column-count: 1; } }
+
+/* ── Two-column split (Wellness) ── */
+.ht-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+}
+@media (max-width: 860px) { .ht-split { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ── Contact grid ── */
+.ht-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: #181C1F;
+}
+@media (max-width: 860px) { .ht-contact-grid { grid-template-columns: 1fr; } }
+
+/* ── Header nav / burger ── */
+@media (max-width: 980px) {
+  .ht-navlinks        { display: none !important; }
+  .ht-actions-desktop { display: none !important; }
+  .ht-burger          { display: inline-flex !important; }
+}
+
+/* ── Hero responsive ── */
+@media (max-width: 760px) {
+  .ht-hero-actions               { flex-direction: column !important; align-items: stretch !important; }
+  .ht-hero-actions > a           { justify-content: center !important; }
+  .ht-herostats                  { gap: 22px 28px !important; }
+  .ht-herostats > .ht-divider    { display: none !important; }
+}
+
+/* ── Feature cards grid ── */
+.ht-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+
+/* ── Facility cards grid ── */
+.ht-facility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.ht-facility-card { position: relative; height: 440px; border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform .35s ease; }
+.ht-facility-card:hover { transform: scale(1.02); }
+
+/* ── Membership grid ── */
+.ht-membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+
+/* ── Testimonials grid ── */
+.ht-testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+
+/* ── Wellness items ── */
+/* ── Wellness section ── */
+.ht-wellness-section { background: #0E1113; padding: 100px 0; }
+.ht-wellness-img {
+  position: relative;
+  height: 520px;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 100%;
+}
+.ht-wellness-content { display: flex; flex-direction: column; justify-content: center; }
+.ht-wellness-h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; color: #fff; margin: 0 0 22px; line-height: 1.1; }
+.ht-wellness-desc { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.55); margin: 0 0 40px; }
+.ht-wellness-item { display: flex; align-items: center; gap: 18px; padding: 20px 0; }
+.ht-wellness-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: rgba(138,180,44,0.12);
+  border: 1px solid rgba(138,180,44,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ht-wellness-divider { height: 1px; background: rgba(255,255,255,0.07); }
+.ht-wellness-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.ht-wellness-sub   { font-size: 14px; color: rgba(255,255,255,0.45); }
+
+/* ── FAQ ── */
+.ht-faq-item   { border-radius: 16px; background: #181C1F; overflow: hidden; transition: border-color .3s ease; }
+.ht-faq-btn    { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px; background: transparent; border: none; cursor: pointer; text-align: left; }
+.ht-faq-q      { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.4; }
+.ht-faq-icon   { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); color: #8AB42C; flex-shrink: 0; transition: transform .35s ease; }
+.ht-faq-body   { padding: 0 28px 24px; font-size: 15.5px; line-height: 1.7; color: #9AA0A4; }
+
+/* ── Footer ── */
+.ht-footer      { background: #0B0E0F; border-top: 1px solid rgba(255,255,255,0.06); padding: 72px 0 36px; }
+.ht-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 48px; margin-bottom: 54px; }
+.ht-footer-col-title { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 20px; }
+.ht-footer-link { font-size: 15px; color: #BFC4C8; text-decoration: none; transition: color .25s; display: block; }
+.ht-footer-link:hover { color: #8AB42C; }
+.ht-footer-social { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background .25s ease, border-color .25s ease; }
+.ht-footer-social:hover { background: rgba(138,180,44,0.15); border-color: #8AB42C; }
+.ht-footer-divider { height: 1px; background: rgba(255,255,255,0.07); margin-bottom: 28px; }
