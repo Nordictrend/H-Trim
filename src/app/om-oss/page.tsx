@@ -34,11 +34,10 @@ const values = [
 export default function OmOssPage() {
   return (
     <>
-      <div className="pt-28 pb-0 bg-[#0A0A0A]">
+      <div className="ht-page-top-content pb-0 bg-[#0A0A0A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center py-16 border-b border-[#2A2A2A]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center pt-4 pb-16 border-b border-[#2A2A2A]">
             <div>
-              <p className="text-[#6BBF3A] text-sm font-semibold uppercase tracking-widest mb-3">Om oss</p>
               <h1 className="text-5xl sm:text-6xl font-black text-white tracking-tight mb-6">
                 Vår historie
               </h1>

@@ -66,6 +66,12 @@ body {
 }
 @media (max-width: 860px) { .ht-contact-grid { grid-template-columns: 1fr; } }
 
+/* ── Internal page top spacer (clears fixed header + ~50px gap) ── */
+/* sections keep 100px internal padding; spacer + padding = ~196px total, landing content ~50px below header */
+.ht-page-top { height: 96px; }
+/* om-oss: content wrapper uses py-16 (64px) internally, so needs 132px to land at the same spot */
+.ht-page-top-content { padding-top: 160px; }
+
 /* ── Header logo ── */
 .ht-logo-img { height: 68px; width: auto; }
 

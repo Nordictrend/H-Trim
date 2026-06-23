@@ -25,18 +25,20 @@ const check = (
   </svg>
 )
 
-export default function MembershipSection({ compact = false }: { compact?: boolean }) {
+export default function MembershipSection({ compact = false, noHeading = false }: { compact?: boolean; noHeading?: boolean }) {
   void compact
   return (
     <section style={{ background: '#0B0E0F', padding: '100px 0' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 48px' }}>
         <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+          {!noHeading && (
           <motion.p
             initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', color: '#8AB42C', marginBottom: '14px' }}
           >
             Medlemskap
           </motion.p>
+          )}
           <motion.h2
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
             className="ht-heading"

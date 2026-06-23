@@ -44,7 +44,7 @@ const items = [
   },
 ]
 
-export default function WellnessSection({ compact = false }: { compact?: boolean }) {
+export default function WellnessSection({ compact = false, noHeading = false }: { compact?: boolean; noHeading?: boolean }) {
   void compact
   return (
     <section className="ht-wellness-section">
@@ -74,7 +74,7 @@ export default function WellnessSection({ compact = false }: { compact?: boolean
             transition={{ duration: 0.6, delay: 0.1 }}
             className="ht-wellness-content"
           >
-            <p className="ht-label">Wellness &amp; Helse</p>
+            {!noHeading && <p className="ht-label">Wellness &amp; Helse</p>}
             <h2 className="ht-heading ht-wellness-h2">
               Mer enn trening — et helere deg
             </h2>
