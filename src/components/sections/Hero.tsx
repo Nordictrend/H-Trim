@@ -11,24 +11,32 @@ export default function Hero() {
         src="/images/hero.png"
         alt="H-TRIM Fitness & Helsesenter"
         fill priority sizes="100vw" quality={90}
+        className="ht-hero-desktop-img"
         style={{ objectFit: 'cover', objectPosition: 'center 38%', zIndex: 0 }}
+      />
+      <Image
+        src="/images/hero-mobile.png"
+        alt="H-TRIM Fitness & Helsesenter"
+        fill priority sizes="100vw" quality={90}
+        className="ht-hero-mobile-img"
+        style={{ objectFit: 'cover', objectPosition: 'center center', zIndex: 0 }}
       />
       <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'linear-gradient(to right, rgba(11,14,15,0.92) 0%, rgba(11,14,15,0.72) 50%, rgba(11,14,15,0.22) 100%)' }} />
       <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(to top, rgba(11,14,15,0.85) 0%, transparent 40%)' }} />
       <div style={{ position: 'absolute', inset: 0, zIndex: 3, background: 'linear-gradient(to bottom, rgba(11,14,15,0.15) 0%, transparent 18%)' }} />
 
-      <div style={{ position: 'relative', zIndex: 10, maxWidth: '1240px', margin: '0 auto', padding: '140px 56px 80px', width: '100%' }}>
+      <div className="ht-hero-wrap" style={{ position: 'relative', zIndex: 10, maxWidth: '1240px', margin: '0 auto', padding: '140px 56px 80px', width: '100%' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'rgba(138,180,44,0.1)', border: '1px solid rgba(138,180,44,0.3)', borderRadius: '999px', padding: '8px 18px', marginBottom: '36px' }}>
           <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#8AB42C', boxShadow: '0 0 10px #8AB42C, 0 0 24px rgba(138,180,44,0.6)', display: 'block', flexShrink: 0 }} />
           <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: '#8AB42C' }}>Sandstad · Hitra</span>
         </div>
 
-        <h1 className="ht-heading" style={{ fontWeight: 800, lineHeight: 1.08, letterSpacing: '-.02em', fontSize: 'clamp(38px, 5.4vw, 66px)', margin: '0 0 26px', maxWidth: '660px', color: '#fff' }}>
+        <h1 className="ht-heading ht-hero-h1" style={{ fontWeight: 800, lineHeight: 1.08, letterSpacing: '-.02em', fontSize: 'clamp(38px, 5.4vw, 66px)', margin: '0 0 26px', maxWidth: '660px', color: '#fff' }}>
           Fitness &amp; Helsesenter<br />
           <span style={{ color: '#8AB42C' }}>på Sandstad</span>
         </h1>
 
-        <p style={{ fontSize: 'clamp(16px, 1.8vw, 19px)', lineHeight: 1.62, color: 'rgba(255,255,255,0.74)', maxWidth: '540px', margin: '0 0 46px' }}>
+        <p className="ht-hero-body" style={{ fontSize: 'clamp(16px, 1.8vw, 19px)', lineHeight: 1.62, color: 'rgba(255,255,255,0.74)', maxWidth: '540px', margin: '0 0 46px' }}>
           Et moderne treningssenter med fokus på trening, ernæring og helse — for alle nivåer, hver dag i året.
         </p>
 
@@ -65,7 +73,7 @@ export default function Hero() {
             item === null ? (
               <div key={i} className="ht-divider" style={{ width: '1px', height: '36px', background: 'rgba(255,255,255,0.14)' }} />
             ) : (
-              <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div key={i} className="ht-herostat-item" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span className="ht-heading" style={{ fontSize: 'clamp(22px, 2.8vw, 30px)', fontWeight: 800, color: '#fff' }}>{item.val}</span>
                 <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.55)', letterSpacing: '.04em' }}>{item.label}</span>
               </div>

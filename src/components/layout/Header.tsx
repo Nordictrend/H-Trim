@@ -40,14 +40,17 @@ export default function Header() {
           transition: 'background .4s ease, box-shadow .4s ease, padding .4s ease, border-color .4s ease',
         }}
       >
-        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 56px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '32px' }}>
+        <div className="ht-header-inner" style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 56px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '32px' }}>
 
-          <Link href="/" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flexShrink: 0, textDecoration: 'none' }}>
-            <Image src="/images/logo.png" alt="H-TRIM" width={120} height={68} style={{ height: '68px', width: 'auto', display: 'block' }} priority />
-            <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '.34em', textTransform: 'uppercase', color: 'rgba(138,180,44,0.92)', textIndent: '.34em' }}>
+          <Link href="/" className="ht-logo-link" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flexShrink: 0, textDecoration: 'none' }}>
+            <Image src="/images/logo.png" alt="H-TRIM" width={120} height={68} className="ht-logo-img" style={{ width: 'auto', display: 'block' }} priority unoptimized />
+            <span className="ht-tagline" style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '.34em', textTransform: 'uppercase', color: 'rgba(138,180,44,0.92)', textIndent: '.34em' }}>
               Trening · Ernæring · Helse
             </span>
           </Link>
+
+          {/* Centered on mobile only — aria-hidden so screen readers don't double-read */}
+          <span className="ht-tagline-mobile" aria-hidden="true">Trening · Ernæring · Helse</span>
 
           <nav className="ht-navlinks" style={{ display: 'flex', alignItems: 'center', gap: '40px' }}>
             {navLinks.map(link => (
