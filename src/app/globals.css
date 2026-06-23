@@ -47,13 +47,24 @@ body {
 @media (max-width: 520px) { .ht-gallery { column-count: 1; } }
 
 /* ── Two-column split (Wellness) ── */
+/* Desktop: img in col-1 spanning both rows; heading+items in col-2 */
 .ht-split {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 72px;
-  align-items: center;
+  gap: 40px 72px;
+  align-items: start;
 }
-@media (max-width: 860px) { .ht-split { grid-template-columns: 1fr; gap: 40px; } }
+.ht-wellness-heading { grid-column: 2; grid-row: 1; }
+.ht-wellness-img     { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; }
+.ht-wellness-items   { grid-column: 2; grid-row: 2; }
+
+/* Mobile/tablet: single column, DOM order = heading → img → items */
+@media (max-width: 860px) {
+  .ht-split          { grid-template-columns: 1fr; gap: 40px; }
+  .ht-wellness-heading { grid-column: auto; grid-row: auto; text-align: center; }
+  .ht-wellness-img     { grid-column: auto; grid-row: auto; align-self: auto; height: 300px; }
+  .ht-wellness-items   { grid-column: auto; grid-row: auto; }
+}
 
 /* ── Contact grid ── */
 .ht-contact-grid {
@@ -66,14 +77,19 @@ body {
 }
 @media (max-width: 860px) { .ht-contact-grid { grid-template-columns: 1fr; } }
 
-/* ── Internal page top spacer (clears fixed header + ~50px gap) ── */
-/* sections keep 100px internal padding; spacer + padding = ~196px total, landing content ~50px below header */
-.ht-page-top { height: 96px; }
-/* om-oss: content wrapper uses py-16 (64px) internally, so needs 132px to land at the same spot */
+/* ── Internal page top spacer (clears fixed header) ── */
+/* desktop header ≈148px: 56+100=156px → 8px gap below header */
+/* mobile header  ≈131px: 36+100=136px → 5px gap below header  */
+.ht-page-top { height: 56px; }
+@media (max-width: 760px) { .ht-page-top { height: 36px; } }
+/* om-oss: content wrapper uses pt-4 (16px) internally */
 .ht-page-top-content { padding-top: 160px; }
+@media (max-width: 760px) { .ht-page-top-content { padding-top: 120px; } }
 
 /* ── Header logo ── */
-.ht-logo-img { height: 68px; width: auto; }
+/* fill image inside a sized wrapper — no width/height props on <Image> so no aspect-ratio warning */
+/* 900×348 logo: at 68px height → width = 68×(900/348) ≈ 176px; at 52px → 135px */
+.ht-logo-wrap { position: relative; display: block; width: 176px; height: 68px; flex-shrink: 0; }
 
 /* ── Hero image responsive ── */
 .ht-hero-mobile-img { display: none; }
@@ -94,7 +110,7 @@ body {
   .ht-header-inner               { flex-wrap: wrap !important; gap: 0 !important; padding-left: 20px !important; padding-right: 20px !important; }
   .ht-tagline                    { display: none !important; }
   .ht-tagline-mobile             { display: block !important; order: 10; flex: 0 0 100%; text-align: center; margin-top: 8px; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-indent: .18em; text-transform: uppercase; color: rgba(138,180,44,0.88); white-space: nowrap; pointer-events: none; }
-  .ht-logo-img                   { height: 52px; width: auto; }
+  .ht-logo-wrap                  { width: 135px; height: 52px; }
   .ht-hero-desktop-img           { display: none; }
   .ht-hero-mobile-img            { display: block; }
 
@@ -130,14 +146,14 @@ body {
 .ht-wellness-section { background: #0E1113; padding: 100px 0; }
 .ht-wellness-img {
   position: relative;
-  height: 520px;
+  min-height: 400px;
   border-radius: 20px;
   overflow: hidden;
   width: 100%;
 }
-.ht-wellness-content { display: flex; flex-direction: column; justify-content: center; }
+.ht-wellness-heading { display: flex; flex-direction: column; }
 .ht-wellness-h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; color: #fff; margin: 0 0 22px; line-height: 1.1; }
-.ht-wellness-desc { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.55); margin: 0 0 40px; }
+.ht-wellness-desc { font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.55); margin: 0; }
 .ht-wellness-item { display: flex; align-items: center; gap: 18px; padding: 20px 0; }
 .ht-wellness-icon {
   width: 42px; height: 42px; border-radius: 10px;
@@ -166,3 +182,9 @@ body {
 .ht-footer-social { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background .25s ease, border-color .25s ease; }
 .ht-footer-social:hover { background: rgba(138,180,44,0.15); border-color: #8AB42C; }
 .ht-footer-divider { height: 1px; background: rgba(255,255,255,0.07); margin-bottom: 28px; }
+
+/* ── Accessibility: respect OS reduced-motion preference ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

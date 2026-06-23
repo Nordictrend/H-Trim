@@ -34,7 +34,7 @@ export default function MobileMenu({ isOpen, onClose, links }: Props) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '38px' }}>
-          <Image src="/images/logo.png" alt="H-TRIM" width={80} height={46} style={{ height: '46px', width: 'auto' }} />
+          <Image src="/images/logo.png" alt="H-TRIM" width={119} height={46} unoptimized />
           <button
             onClick={onClose} aria-label="Lukk"
             style={{ width: '42px', height: '42px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.14)', background: 'transparent', color: '#fff', fontSize: '22px', cursor: 'pointer', lineHeight: 1 }}

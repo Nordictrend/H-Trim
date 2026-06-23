@@ -10,14 +10,14 @@ export default function Hero() {
       <Image
         src="/images/hero.png"
         alt="H-TRIM Fitness & Helsesenter"
-        fill priority sizes="100vw" quality={90}
+        fill priority sizes="(max-width: 760px) 1px, 100vw" quality={90}
         className="ht-hero-desktop-img"
         style={{ objectFit: 'cover', objectPosition: 'center 38%', zIndex: 0 }}
       />
       <Image
         src="/images/hero-mobile.png"
         alt="H-TRIM Fitness & Helsesenter"
-        fill priority sizes="100vw" quality={90}
+        fill priority sizes="(max-width: 760px) 100vw, 1px" quality={90}
         className="ht-hero-mobile-img"
         style={{ objectFit: 'cover', objectPosition: 'center center', zIndex: 0 }}
       />

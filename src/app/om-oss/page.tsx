@@ -38,7 +38,7 @@ export default function OmOssPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center pt-4 pb-16 border-b border-[#2A2A2A]">
             <div>
-              <h1 className="text-5xl sm:text-6xl font-black text-white tracking-tight mb-6">
+              <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-6 text-center">
                 Vår historie
               </h1>
               <div className="space-y-4 text-[#9CA3AF] leading-relaxed">

@@ -11,7 +11,7 @@ export default function Footer() {
 
           <div style={{ maxWidth: '300px' }}>
             <Link href="/">
-              <Image src="/images/logo.png" alt="H-TRIM" width={100} height={50} style={{ height: '50px', width: 'auto', marginBottom: '22px' }} />
+              <Image src="/images/logo.png" alt="H-TRIM" width={129} height={50} unoptimized style={{ marginBottom: '22px' }} />
             </Link>
             <p style={{ fontSize: '14.5px', lineHeight: 1.6, color: '#9AA0A4', margin: 0 }}>
               Fitness &amp; Helsesenter på Sandstad. Trening, ernæring og helse — for alle.

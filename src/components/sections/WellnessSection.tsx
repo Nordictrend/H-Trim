@@ -51,6 +51,24 @@ export default function WellnessSection({ compact = false, noHeading = false }: 
       <div className="ht-section">
         <div className="ht-split">
 
+          {/* 1 — heading (first on mobile, col-2 row-1 on desktop) */}
+          <motion.div
+            className="ht-wellness-heading"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            {!noHeading && <p className="ht-label">Wellness &amp; Helse</p>}
+            <h2 className="ht-heading ht-wellness-h2">
+              Mer enn trening — et helere deg
+            </h2>
+            <p className="ht-wellness-desc">
+              Vi ser på helheten. Med kroppsanalyse, kosthold og restitusjon hjelper vi deg å føle deg sterkere, lettere og mer energisk — hver eneste dag.
+            </p>
+          </motion.div>
+
+          {/* 2 — image (second on mobile, col-1 spanning both rows on desktop) */}
           <motion.div
             className="ht-wellness-img"
             initial={{ opacity: 0, x: -30 }}
@@ -67,35 +85,26 @@ export default function WellnessSection({ compact = false, noHeading = false }: 
             />
           </motion.div>
 
+          {/* 3 — items (third on mobile, col-2 row-2 on desktop) */}
           <motion.div
+            className="ht-wellness-items"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="ht-wellness-content"
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {!noHeading && <p className="ht-label">Wellness &amp; Helse</p>}
-            <h2 className="ht-heading ht-wellness-h2">
-              Mer enn trening — et helere deg
-            </h2>
-            <p className="ht-wellness-desc">
-              Vi ser på helheten. Med kroppsanalyse, kosthold og restitusjon hjelper vi deg å føle deg sterkere, lettere og mer energisk — hver eneste dag.
-            </p>
-
-            <div>
-              {items.map((item, i) => (
-                <div key={item.title}>
-                  <div className="ht-wellness-item">
-                    <div className="ht-wellness-icon">{item.icon}</div>
-                    <div>
-                      <div className="ht-wellness-title">{item.title}</div>
-                      <div className="ht-wellness-sub">{item.sub}</div>
-                    </div>
+            {items.map((item, i) => (
+              <div key={item.title}>
+                <div className="ht-wellness-item">
+                  <div className="ht-wellness-icon">{item.icon}</div>
+                  <div>
+                    <div className="ht-wellness-title">{item.title}</div>
+                    <div className="ht-wellness-sub">{item.sub}</div>
                   </div>
-                  {i < items.length - 1 && <div className="ht-wellness-divider" />}
                 </div>
-              ))}
-            </div>
+                {i < items.length - 1 && <div className="ht-wellness-divider" />}
+              </div>
+            ))}
           </motion.div>
 
         </div>

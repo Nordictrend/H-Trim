@@ -43,7 +43,9 @@ export default function Header() {
         <div className="ht-header-inner" style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 56px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '32px' }}>
 
           <Link href="/" className="ht-logo-link" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flexShrink: 0, textDecoration: 'none' }}>
-            <Image src="/images/logo.png" alt="H-TRIM" width={120} height={68} className="ht-logo-img" style={{ width: 'auto', display: 'block' }} priority unoptimized />
+            <span className="ht-logo-wrap">
+              <Image src="/images/logo.png" alt="H-TRIM" fill priority unoptimized sizes="(max-width: 760px) 135px, 176px" style={{ objectFit: 'contain' }} />
+            </span>
             <span className="ht-tagline" style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '.34em', textTransform: 'uppercase', color: 'rgba(138,180,44,0.92)', textIndent: '.34em' }}>
               Trening · Ernæring · Helse
             </span>
